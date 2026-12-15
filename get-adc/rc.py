@@ -21,7 +21,10 @@ try:
         voltage = adc.get_voltage()
         voltage_values.append(voltage)
         time_values.append(time.perf_counter() - start_time)
-
+    with open("data.csv", "w", encoding = "utf-8") as file:
+        file.write("Впемя (с), Напряжение (В)\n")
+        for t, v in zip(time_values, voltage_values):
+            file.write(f"{t:.4f},{v:.4f}\n")
     # График напряжения от времени
     adc_plot.plot_voltage_vs_time(time_values, voltage_values, dynamic_range)
 

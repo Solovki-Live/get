@@ -38,4 +38,15 @@ def plot_sampling_period_hist(time):
     plt.savefig("RC1_histogram_plot.png", dpi=300)
     print("Гистограмма сохранена в файл histogram_plot.png")
     
-    plt.show()
+    plt.savefig('rc-plot.png', dpi = 300)
+
+if __name__ == "__main__":
+    time_values = []
+    voltage_values = []
+    with open("data.csv", "r", encoding = "utf-8") as file:
+        next(file)
+        for line in file:
+            t, u = line.split(",")
+            time_values.append(float(t))
+            voltage_values.append(float(u))
+    plot_voltage_vs_time(time_values, voltage_values, 5.0)

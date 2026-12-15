@@ -60,7 +60,7 @@ if __name__ == "__main__":
     try:
         while True:
             print(f"Измеренное напряжение: {adc.get_sar_voltage():.3f} В")
-            time.sleep(1)
+            #time.sleep(1)
     except KeyboardInterrupt:
         print("\nИзмерение остановлено пользователем.")
     finally:

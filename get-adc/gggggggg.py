@@ -2,7 +2,7 @@ import mcp3021_driver as mcp
 import adc_plot
 import time
 
-duration = 80.0
+duration = 30.0
 dynamic_range = 5.0
 
 voltage_values = []
